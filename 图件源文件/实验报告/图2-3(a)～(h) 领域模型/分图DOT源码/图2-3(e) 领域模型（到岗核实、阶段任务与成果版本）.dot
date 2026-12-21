@@ -1,0 +1,42 @@
+// 图 2-3（e）到岗核实、阶段任务与成果版本
+digraph Domain {
+  graph [charset="UTF-8", rankdir=TB, ranksep="0.75", nodesep="0.63",         splines=polyline, forcelabels=true, pad="0.22", bgcolor="white", outputorder=edgesfirst, newrank=true];
+  node [shape=plain, fontname="Microsoft YaHei", margin=0, fontcolor="#222831"];
+  edge [dir=none, fontname="Microsoft YaHei", labelfontname="Microsoft YaHei",        color="#4D5864", fontcolor="#29313A", labelfontcolor="#131C24",        labelfontsize=10, labeldistance="1.62", labelangle="32", penwidth="1.0"];
+
+  ArrivalItem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">到岗前事项</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">事项类型: 事项类型<BR ALIGN="LEFT"/>办理结果: String<BR ALIGN="LEFT"/>登记时间: DateTime</FONT></TD></TR></TABLE>>];
+  Assignment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="148" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">正式安排</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">安排状态: 安排状态<BR ALIGN="LEFT"/>约定时段: 日期区间<BR ALIGN="LEFT"/>约定岗位与地点: String</FONT></TD></TR></TABLE>>];
+  Performance [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="126" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">实习表现记录</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">发生日期: Date<BR ALIGN="LEFT"/>表现及问题: String</FONT></TD></TR></TABLE>>];
+  Arrival [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="148" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">到岗登记</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">实际到岗日期: Date<BR ALIGN="LEFT"/>实际岗位与地点: String<BR ALIGN="LEFT"/>核实状态: 到岗状态</FONT></TD></TR></TABLE>>];
+  StageTask [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">阶段任务</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">任务名称: String<BR ALIGN="LEFT"/>任务来源: 任务来源<BR ALIGN="LEFT"/>提交期限: DateTime<BR ALIGN="LEFT"/>状态: 任务状态</FONT></TD></TR></TABLE>>];
+  OutcomeVersion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">阶段成果版本</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">版本号: Integer<BR ALIGN="LEFT"/>提交时间: DateTime<BR ALIGN="LEFT"/>成果说明: String</FONT></TD></TR></TABLE>>];
+  ArrivalReview [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">到岗核实记录</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">核实身份: 角色类型<BR ALIGN="LEFT"/>核实结论: 核实结论<BR ALIGN="LEFT"/>核实时间: DateTime</FONT></TD></TR></TABLE>>];
+  Attachment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">业务附件</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">文件名称: String<BR ALIGN="LEFT"/>材料类别: String<BR ALIGN="LEFT"/>提交时间: DateTime</FONT></TD></TR></TABLE>>];
+  TaskFeedback [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">任务反馈</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">反馈身份: 角色类型<BR ALIGN="LEFT"/>处理意见: String<BR ALIGN="LEFT"/>反馈时间: DateTime</FONT></TD></TR></TABLE>>];
+
+  { rank=same; ArrivalItem; Assignment; Performance; }
+  ArrivalItem -> Assignment [style=invis, weight=22];
+  Assignment -> Performance [style=invis, weight=22];
+  { rank=same; Arrival; StageTask; OutcomeVersion; }
+  Arrival -> StageTask [style=invis, weight=22];
+  StageTask -> OutcomeVersion [style=invis, weight=22];
+  { rank=same; ArrivalReview; Attachment; TaskFeedback; }
+  ArrivalReview -> Attachment [style=invis, weight=22];
+  Attachment -> TaskFeedback [style=invis, weight=22];
+  ArrivalItem -> Arrival [style=invis, weight=8];
+  Assignment -> StageTask [style=invis, weight=8];
+  Performance -> OutcomeVersion [style=invis, weight=8];
+  Arrival -> ArrivalReview [style=invis, weight=8];
+  StageTask -> Attachment [style=invis, weight=8];
+  OutcomeVersion -> TaskFeedback [style=invis, weight=8];
+
+  Assignment -> ArrivalItem [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">登记前置事项</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Assignment -> Arrival [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">登记实际到岗</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..1", constraint=false];
+  Arrival -> ArrivalReview [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">留存核实决定</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Assignment -> StageTask [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">安排阶段任务</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Assignment -> Performance [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">记录实习表现</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  StageTask -> OutcomeVersion [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">保存历次成果</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  OutcomeVersion -> TaskFeedback [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">接收导师反馈</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Arrival -> Attachment [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="64"><TR><TD><FONT POINT-SIZE="10">附到岗证明</FONT></TD></TR></TABLE>>, taillabel="0..1", headlabel="0..*", constraint=false];
+  OutcomeVersion -> Attachment [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="64"><TR><TD><FONT POINT-SIZE="10">附阶段材料</FONT></TD></TR></TABLE>>, taillabel="0..1", headlabel="0..*", constraint=false];
+}
