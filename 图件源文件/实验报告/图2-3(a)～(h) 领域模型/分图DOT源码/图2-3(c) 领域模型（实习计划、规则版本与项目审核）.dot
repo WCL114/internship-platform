@@ -1,0 +1,49 @@
+// 图 2-3（c）实习计划、规则版本与项目审核
+digraph Domain {
+  graph [charset="UTF-8", rankdir=TB, ranksep="0.75", nodesep="0.63",         splines=polyline, forcelabels=true, pad="0.22", bgcolor="white", outputorder=edgesfirst, newrank=true];
+  node [shape=plain, fontname="Microsoft YaHei", margin=0, fontcolor="#222831"];
+  edge [dir=none, fontname="Microsoft YaHei", labelfontname="Microsoft YaHei",        color="#4D5864", fontcolor="#29313A", labelfontcolor="#131C24",        labelfontsize=10, labeldistance="1.62", labelangle="32", penwidth="1.0"];
+
+  School [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="176" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">学校</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">学校名称: String<BR ALIGN="LEFT"/>开通状态: 学校状态<BR ALIGN="LEFT"/>停用时间: DateTime [0..1]</FONT></TD></TR></TABLE>>];
+  Plan [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="124" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">实习计划</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">批次: String<BR ALIGN="LEFT"/>实习起止: 日期区间<BR ALIGN="LEFT"/>发布状态: 计划状态</FONT></TD></TR></TABLE>>];
+  Admission [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="149" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">学校准入</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">联系人: String<BR ALIGN="LEFT"/>接收条件: String<BR ALIGN="LEFT"/>状态: 准入状态<BR ALIGN="LEFT"/>有效期止: Date [0..1]</FONT></TD></TR></TABLE>>];
+  PlanVersion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="177" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">计划版本</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">版本号: Integer<BR ALIGN="LEFT"/>各办理窗口: 时间区间 [1..*]<BR ALIGN="LEFT"/>并行申请上限: Integer<BR ALIGN="LEFT"/>导师须确认: Boolean</FONT></TD></TR></TABLE>>];
+  Project [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="124" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">实习项目</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">岗位名称: String<BR ALIGN="LEFT"/>招募状态: 招募状态</FONT></TD></TR></TABLE>>];
+  ProjectVersion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">项目版本</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">岗位与地点: String<BR ALIGN="LEFT"/>起止时间: 日期区间<BR ALIGN="LEFT"/>项目名额: Integer<BR ALIGN="LEFT"/>申请截止: DateTime</FONT></TD></TR></TABLE>>];
+  PlanScope [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="124" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">计划适用范围</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">范围类别: 范围类型<BR ALIGN="LEFT"/>范围说明: String</FONT></TD></TR></TABLE>>];
+  TaskRule [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">阶段任务规则</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">任务名称: String<BR ALIGN="LEFT"/>提交期限: DateTime<BR ALIGN="LEFT"/>材料要求: String</FONT></TD></TR></TABLE>>];
+  ProjectReview [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">项目审核记录</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">审核结果: 审核状态<BR ALIGN="LEFT"/>处理时间: DateTime<BR ALIGN="LEFT"/>意见: String</FONT></TD></TR></TABLE>>];
+  AssessmentRule [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="169" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">考核规则</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">考核方式: 考核方式<BR ALIGN="LEFT"/>等级集合: String [1..*]<BR ALIGN="LEFT"/>优秀上限: Decimal [0..1]<BR ALIGN="LEFT"/>计算范围: String [0..1]</FONT></TD></TR></TABLE>>];
+  Criterion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="126" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">评分项</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">评分项名称: String<BR ALIGN="LEFT"/>权重: Decimal</FONT></TD></TR></TABLE>>];
+
+  { rank=same; School; Plan; Admission; }
+  School -> Plan [style=invis, weight=22];
+  Plan -> Admission [style=invis, weight=22];
+  { rank=same; PlanVersion; Project; ProjectVersion; }
+  PlanVersion -> Project [style=invis, weight=22];
+  Project -> ProjectVersion [style=invis, weight=22];
+  { rank=same; PlanScope; TaskRule; ProjectReview; }
+  PlanScope -> TaskRule [style=invis, weight=22];
+  TaskRule -> ProjectReview [style=invis, weight=22];
+  { rank=same; AssessmentRule; Criterion; }
+  AssessmentRule -> Criterion [style=invis, weight=22];
+  School -> PlanVersion [style=invis, weight=8];
+  Plan -> Project [style=invis, weight=8];
+  Admission -> ProjectVersion [style=invis, weight=8];
+  PlanVersion -> PlanScope [style=invis, weight=8];
+  Project -> TaskRule [style=invis, weight=8];
+  ProjectVersion -> ProjectReview [style=invis, weight=8];
+  PlanScope -> AssessmentRule [style=invis, weight=8];
+  TaskRule -> Criterion [style=invis, weight=8];
+
+  School -> Plan [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">发布实习计划</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Plan -> PlanVersion [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">留存规则版本</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="1..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  Plan -> Project [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="54"><TR><TD><FONT POINT-SIZE="10">接收项目</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Admission -> Project [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">约束提交资格</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Project -> ProjectVersion [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">保留修订版本</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="1..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  ProjectVersion -> ProjectReview [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="54"><TR><TD><FONT POINT-SIZE="10">接受审核</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  PlanVersion -> PlanScope [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">限定适用学生</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  PlanVersion -> TaskRule [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">规定阶段任务</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  PlanVersion -> AssessmentRule [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">采用考核规则</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..1", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  AssessmentRule -> Criterion [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="64"><TR><TD><FONT POINT-SIZE="10">配置评分项</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+}
