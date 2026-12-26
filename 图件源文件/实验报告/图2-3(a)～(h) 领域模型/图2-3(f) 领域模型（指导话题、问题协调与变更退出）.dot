@@ -1,0 +1,42 @@
+// 图 2-3（f）指导话题、问题协调与变更退出
+digraph Domain {
+  graph [charset="UTF-8", rankdir=TB, ranksep="0.75", nodesep="0.63",         splines=polyline, forcelabels=true, pad="0.22", bgcolor="white", outputorder=edgesfirst, newrank=true];
+  node [shape=plain, fontname="Microsoft YaHei", margin=0, fontcolor="#222831"];
+  edge [dir=none, fontname="Microsoft YaHei", labelfontname="Microsoft YaHei",        color="#4D5864", fontcolor="#29313A", labelfontcolor="#131C24",        labelfontsize=10, labeldistance="1.62", labelangle="32", penwidth="1.0"];
+
+  Thread [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">指导话题</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">主题: String<BR ALIGN="LEFT"/>可见范围: 话题范围<BR ALIGN="LEFT"/>发起时间: DateTime</FONT></TD></TR></TABLE>>];
+  Assignment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="148" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">正式安排</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">安排状态: 安排状态<BR ALIGN="LEFT"/>约定时段: 日期区间<BR ALIGN="LEFT"/>约定岗位与地点: String</FONT></TD></TR></TABLE>>];
+  ChangeRequest [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="126" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">变更申请</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">变更类型: 变更类型<BR ALIGN="LEFT"/>原因与佐证: String<BR ALIGN="LEFT"/>拟变更内容: String<BR ALIGN="LEFT"/>状态: 变更状态</FONT></TD></TR></TABLE>>];
+  Reply [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">话题回复</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">回复内容: String<BR ALIGN="LEFT"/>回复时间: DateTime</FONT></TD></TR></TABLE>>];
+  Coordination [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="162" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">问题协调记录</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">处理负责人: String<BR ALIGN="LEFT"/>处理结论: String [0..1]</FONT></TD></TR></TABLE>>];
+  ChangeOpinion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="130" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">变更意见</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">提交方身份: 角色类型<BR ALIGN="LEFT"/>意见: String<BR ALIGN="LEFT"/>提交时间: DateTime</FONT></TD></TR></TABLE>>];
+  Attachment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="129" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">业务附件</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">文件名称: String<BR ALIGN="LEFT"/>材料类别: String<BR ALIGN="LEFT"/>提交时间: DateTime</FONT></TD></TR></TABLE>>];
+  AffectedAction [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="130" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">受影响安排处置</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">触发原因: String<BR ALIGN="LEFT"/>继续或退出: 处置结论<BR ALIGN="LEFT"/>结论时间: DateTime</FONT></TD></TR></TABLE>>];
+  ChangeDecision [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" WIDTH="176" COLOR="#333943"><TR><TD BGCOLOR="#F0F2F5"><B><FONT POINT-SIZE="14">变更审批记录</FONT></B></TD></TR><HR/><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">决定及理由: String<BR ALIGN="LEFT"/>生效时间: DateTime [0..1]<BR ALIGN="LEFT"/>生效新旧值: String [0..1]</FONT></TD></TR></TABLE>>];
+
+  { rank=same; Thread; Assignment; ChangeRequest; }
+  Thread -> Assignment [style=invis, weight=22];
+  Assignment -> ChangeRequest [style=invis, weight=22];
+  { rank=same; Reply; Coordination; ChangeOpinion; }
+  Reply -> Coordination [style=invis, weight=22];
+  Coordination -> ChangeOpinion [style=invis, weight=22];
+  { rank=same; Attachment; AffectedAction; ChangeDecision; }
+  Attachment -> AffectedAction [style=invis, weight=22];
+  AffectedAction -> ChangeDecision [style=invis, weight=22];
+  Thread -> Reply [style=invis, weight=8];
+  Assignment -> Coordination [style=invis, weight=8];
+  ChangeRequest -> ChangeOpinion [style=invis, weight=8];
+  Reply -> Attachment [style=invis, weight=8];
+  Coordination -> AffectedAction [style=invis, weight=8];
+  ChangeOpinion -> ChangeDecision [style=invis, weight=8];
+
+  Assignment -> Thread [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">开展指导交流</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Thread -> Reply [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="54"><TR><TD><FONT POINT-SIZE="10">保留回复</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false, dir=back, arrowtail=diamond, arrowsize=0.7];
+  Thread -> Coordination [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="54"><TR><TD><FONT POINT-SIZE="10">转交协调</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Thread -> Attachment [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="64"><TR><TD><FONT POINT-SIZE="10">附交流材料</FONT></TD></TR></TABLE>>, taillabel="0..1", headlabel="0..*", constraint=false];
+  Assignment -> ChangeRequest [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="86"><TR><TD><FONT POINT-SIZE="10">提出变更或退出</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  Coordination -> ChangeRequest [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="54"><TR><TD><FONT POINT-SIZE="10">转入变更</FONT></TD></TR></TABLE>>, taillabel="0..1", headlabel="0..*", constraint=false];
+  ChangeRequest -> ChangeOpinion [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="86"><TR><TD><FONT POINT-SIZE="10">征集相关方意见</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+  ChangeRequest -> ChangeDecision [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="75"><TR><TD><FONT POINT-SIZE="10">记录学校审批</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..1", constraint=false];
+  Assignment -> AffectedAction [xlabel=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1" WIDTH="86"><TR><TD><FONT POINT-SIZE="10">登记受影响处置</FONT></TD></TR></TABLE>>, taillabel="1", headlabel="0..*", constraint=false];
+}
